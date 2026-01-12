@@ -1,0 +1,87 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+//Stack strctured
+struct Stack {
+ int *array; //array keep data
+ int top; //the heightest point of stack
+ int capacity; //maximum of stack
+};
+    
+void push(struct Stack *stack, int item){
+    if (stack->top == stack->capacity - 1) { 
+        printf("\nStack เต็ม! ไม่สามารถเพิ่มข้อมูล %d ได้",item);
+        return;
+    }
+    stack->array[++stack->top] = item; // เพิ่มข้อมูลและเลื่อนตำแหน่ง `top`
+    printf("\nเพิ่มข้อมูล %d เข้า Stack สำเร็จ", item);
+    }
+int pop(struct Stack *stack) {
+    if(stack->top == -1){
+        printf("\nStack ว่าง!");
+    return -1;
+    } int value = stack->array[stack->top];
+    stack->top--;
+    printf("\nลบข้อมูล %d ออกจาก Stack สำเร็จ",value);
+    return value;
+}
+
+
+
+int main(){
+ struct Stack stack;
+    stack.capacity = 0;
+    stack.top = -1;
+    stack.array = (int*)malloc(stack.capacity * sizeof(int));
+    int menu; // number input of menu
+    int newCapacity; //value of capacity that user input
+    int Count = 0; // how many data in stack
+    
+    
+    
+    while(1){
+    printf("\nเลือกเมนู: ");
+    scanf("%d",&menu);
+    printf("%d",menu);
+    if(menu == 1){ 
+        if(stack.array != NULL){
+      free(stack.array);
+        }
+    printf("\nกำหนดขนาดของ Stack: ");
+    scanf("%d", &newCapacity);
+    printf("%d" , newCapacity);
+    stack.capacity = newCapacity;
+    stack.array = (int*)malloc(stack.capacity * sizeof(int));
+    stack.top = -1;
+    printf("\nสร้าง Stack ขนาด %d สำเร็จ",newCapacity);
+    }else if(menu == 2){
+        int data;
+    printf("\nกรอกข้อมูลที่ต้องการเพิ่ม: ");
+    scanf("%d",&data);
+    printf("%d",data);
+    push(&stack,data);
+    }
+        else if(menu == 3){
+            pop(&stack);
+    }else if(menu == 5){
+            if(stack.top == -1){
+            printf("\nStack ว่าง");
+            }
+            else{
+    printf("\nStack มีข้อมูลอยู่ %d/%d",stack.top + 1,stack.capacity);}
+    }else if(menu == 4){
+        if(stack.top == -1){
+        printf("\nStack ไม่ว่าง");
+        }else{
+        int valueCheck = stack.array[stack.top];
+        printf("\nข้อมูลบนสุดของ Stack คือ %d",valueCheck);}
+    }else if(menu == 6){
+      printf("\nออกจากโปรแกรม");
+            break;
+    }else{
+          printf("\nกรุณากรอกเลขใหม่อีกครั้ง");
+          }
+    }
+    free(stack.array);
+    return 0;
+    }
